@@ -373,10 +373,17 @@ h2 {
 }
 
 h1 {
-  font-size: var(--text-display);
+  font-size: clamp(1.4rem, 4.4vw, 3.5rem);
   line-height: 1;
   letter-spacing: -0.022em;
   color: var(--on-night);
+  white-space: nowrap;
+}
+
+/* Family names: a soft extra weight so they read as surnames in EN and ES;
+   in FR they are already set in small capitals by the content itself. */
+.name__family {
+  font-weight: 600;
 }
 
 .hero__role {
