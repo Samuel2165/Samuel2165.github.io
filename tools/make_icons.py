@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Regenerate the site's icon set from the two SVG masters.
+"""Regenerate the site's icon set from the SVG master.
 
 Requires Inkscape (macOS app bundle, or `inkscape` on PATH) and Python 3
 standard library. Usage: python3 tools/make_icons.py
 
-`favicon.svg` is the detailed master used for 180/192/512 and the maskable
-icon. `favicon-small.svg` is the optical small master used for 16/32/48 and
-the multi-size favicon.ico. Each ICO page is exported from the vector at its
-native size; favicon.ico is assembled directly from those PNGs.
+`favicon.svg` is the single detailed origami butterfly master. Every PNG and
+every ICO page is exported from it directly at its native size; the origami
+folds are never removed or simplified. favicon.ico is assembled directly from
+the native-size PNGs.
 """
 
 import os
@@ -21,9 +21,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets" / "img"
 DETAIL = IMG / "favicon.svg"
-SMALL = IMG / "favicon-small.svg"
 NAVY = "#06080D"
-ICO_SIZES = (16, 24, 32, 48, 64)
+# 128 and 256 let feed readers and Windows pick a high-resolution frame;
+# 256 is the largest size the ICO format supports.
+ICO_SIZES = (16, 24, 32, 48, 64, 128, 256)
 
 
 def find_inkscape() -> str:
@@ -90,15 +91,15 @@ def main() -> None:
     export(DETAIL, IMG / "apple-touch-icon.png", 180, NAVY)
     export(DETAIL, IMG / "favicon-192.png", 192)
     export(DETAIL, IMG / "favicon-512.png", 512)
-    export(SMALL, IMG / "favicon-32.png", 32)
-    export(SMALL, IMG / "favicon-48.png", 48)
+    export(DETAIL, IMG / "favicon-32.png", 32)
+    export(DETAIL, IMG / "favicon-48.png", 48)
 
     with tempfile.TemporaryDirectory(prefix=".icons-", dir=ROOT) as tmp:
         tmpdir = Path(tmp)
         pages = []
         for size in ICO_SIZES:
             path = tmpdir / f"{size}.png"
-            export(SMALL, path, size)
+            export(DETAIL, path, size)
             pages.append((size, path.read_bytes()))
         write_ico(pages, ROOT / "favicon.ico")
 

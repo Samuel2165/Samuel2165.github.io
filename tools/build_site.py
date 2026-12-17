@@ -238,7 +238,7 @@ def page(code):
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="{p}assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="{p}assets/img/favicon-48.png" type="image/png" sizes="48x48">
-  <link rel="icon" href="{p}assets/img/favicon-small.svg" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
 
