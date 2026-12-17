@@ -1,5 +1,7 @@
 ## Hi there 👋, I'm Samuel
 
+[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
 I'm an industrial engineer and data scientist from Colombia 🇨🇴, currently living in France 🇫🇷 while pursuing a Master in Engineering – Data Science at [EURECOM](https://www.eurecom.fr/fr).
 
 I like working at the intersection of **mathematical optimization**, **data analysis**, and **data visualization**: turning messy, complex, and often qualitative information into models, insights, and decisions that actually help people.
@@ -72,6 +74,12 @@ I enjoy classical piano 🎹, maps, charts, and finding elegant ways to explain 
 
 ### License
 
-© 2026 Samuel Gómez Hincapié. All original content in this repository — the personal website, including its text, design, stylesheets, and code — is licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0). See [`LICENSE`](LICENSE).
+© 2026 Samuel Gómez Hincapié. All original works in this repository — including the personal website (text, design, stylesheets and code), the red butterfly favicon and personal mark (`assets/img/favicon.svg`), and all other original graphics and content — are licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) license (CC BY-NC-ND 4.0; SPDX: `CC-BY-NC-ND-4.0`). The complete legal text is in [`LICENSE`](LICENSE).
 
-Third-party assets keep their own licenses: the Noto fonts in `assets/fonts` are under the [SIL Open Font License 1.1](https://openfontlicense.org), and the photograph is used under the [Unsplash License](https://unsplash.com/license).
+The butterfly is the personal mark of Samuel Gómez Hincapié. This license grants copyright permissions only; it does not grant trademark rights or permission to imply endorsement.
+
+Third-party assets keep their own licenses:
+
+- The Noto fonts in `assets/fonts` are under the [SIL Open Font License 1.1](https://openfontlicense.org).
+- The photograph is used under the [Unsplash License](https://unsplash.com/license).
+- The icons in `assets/img/icons` come from [Simple Icons](https://simpleicons.org) under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
