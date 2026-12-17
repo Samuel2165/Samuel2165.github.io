@@ -696,6 +696,13 @@ h1 {
   transition: text-decoration-color var(--dur) var(--ease);
 }
 
+.copyright {
+  margin: var(--space-2) 0 0;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--on-night-muted);
+}
+
 .colophon a:hover {
   text-decoration-color: currentColor;
 }
