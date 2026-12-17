@@ -1,0 +1,5 @@
+# Keep repository-only files out of the published GitHub Pages site.
+exclude:
+  - README.md
+  - LICENSE
+  - tools

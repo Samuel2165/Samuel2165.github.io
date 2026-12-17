@@ -1,85 +1,83 @@
-## Hi there 👋, I'm Samuel
+# Samuel2165.github.io
 
-[![License: CC BY-NC-ND 4.0](https://img.shields.io/badge/License-CC_BY--NC--ND_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+Source code of my personal website: **https://samuel2165.github.io/**.
 
-I'm an industrial engineer and data scientist from Colombia 🇨🇴, currently living in France 🇫🇷 while pursuing a Master in Engineering – Data Science at [EURECOM](https://www.eurecom.fr/fr).
+A static, multilingual, dependency-free site. English is served at `/`, Spanish at `/es/` and French at `/fr/`.
 
-I like working at the intersection of **mathematical optimization**, **data analysis**, and **data visualization**: turning messy, complex, and often qualitative information into models, insights, and decisions that actually help people.
+My profile README lives in a separate repository, [`Samuel2165/Samuel2165`](https://github.com/Samuel2165/Samuel2165). This repository contains only the website.
 
-### 🔭 What I'm working on
+## Repository structure
 
-Right now, I'm involved in a few projects:
+```text
+.
+├── index.html              # English page (served at /)
+├── es/index.html           # Spanish page (served at /es/)
+├── fr/index.html           # French page (served at /fr/)
+├── assets/
+│   ├── css/style.css       # Design tokens, layout, light/dark scheme
+│   ├── fonts/              # Self-hosted Noto fonts and their OFL licences
+│   └── img/
+│       ├── blocks-hero.webp
+│       ├── blocks-portrait.webp
+│       ├── favicon.svg     # Red butterfly mark (also used in header/footer)
+│       └── icons/          # Local SVG icons from Simple Icons (CC0)
+├── tools/build_site.py     # Generates the three HTML pages from one template
+├── _config.yml             # Keeps repository-only files out of the published site
+├── LICENSE                 # CC BY-NC-ND 4.0
+├── README.md
+├── robots.txt
+└── sitemap.xml
+```
 
-- A project with [EURECOM](https://www.eurecom.fr/fr), where I'm doing my master's.
-- Collaboration and academic projects with the [Technological University of Pereira](https://utp.edu.co).
-- One of the most exciting projects on my workbench: optimizing the distribution of perishable food in Colombia using a **stochastic optimization model** 🤓.
+## Languages
 
-I also enjoy building clear, interactive visualizations—especially when the underlying data is complex and needs a story, not just a chart.
+| Language | URL | File |
+|---|---|---|
+| English (`en`) | `/` | `index.html` |
+| Spanish (`es`) | `/es/` | `es/index.html` |
+| French (`fr`) | `/fr/` | `fr/index.html` |
 
-### 🌱 What I'm learning
+All three pages come from `tools/build_site.py`. Edit the content in its `LANGS` dictionary (`en`, `es`, `fr`) and run the generator; do not edit the HTML files by hand, because they are overwritten. The generator keeps the shared template, header, language selector and footer in sync across the three languages.
 
-I'm currently deepening my knowledge in:
+## Key elements
 
-- Applied AI for small, specific, and practical tasks 🔨
-- Local-first and privacy-friendly solutions
-- Open-source tools, standards, and workflows
-- Advanced optimization and decision-making under uncertainty
+- **Identity**: Samuel Gómez Hincapié — *Industrial Engineer & Data Scientist*. Sections: About, Projects and Contact.
+- **Typography**: self-hosted Noto Sans for body text and Noto Serif italic for headings only. Do not load fonts from a third party.
+- **Palette and layout**: design tokens live at the top of `assets/css/style.css` — navy accent `#14213d`, night surfaces `#06080d`, 1120px container, 68ch measure, a 1.25 type scale and an 8px spacing rhythm. Dark mode follows `prefers-color-scheme`.
+- **Mark**: the red butterfly is `assets/img/favicon.svg`; it also appears in the header and footer and is part of the personal identity.
+- **Icons**: local SVGs in `assets/img/icons/` (Bluesky, GitHub, LinkedIn, email, ORCID), credited to Simple Icons in the colophon. To change a link or add an icon, update the link list in `tools/build_site.py` and add the matching SVG to `assets/img/icons/`.
+- **Privacy**: no analytics, cookies or external requests. A single inline script updates the copyright year.
+- **Crawlers**: `robots.txt` allows people and blocks AI crawlers. `sitemap.xml` lists the three language versions; update its `lastmod` date when content changes.
+- **Publication**: GitHub Pages deploys from the `main` branch root. `_config.yml` excludes `README.md`, `LICENSE` and `tools/` from the published site so they remain repository files only.
 
-I'm particularly interested in AI applications that solve narrow, real-world problems well, rather than building general-purpose systems for the sake of it.
+## Working on the site
 
-### 💡 Why I do this
+Requirements: Python 3 (standard library only) and Git. There is nothing to install.
 
-For me, much of modern technology exists because of small contributions from people—often in academia—working on side projects: [GNU/Linux](https://www.gnu.org/software/software.html), [Git](https://git-scm.com/), [Signal](https://signal.org/), [Code - OSS / Visual Studio Code](https://github.com/microsoft/vscode), [Markdown](https://daringfireball.net/projects/markdown/), and [Python](https://www.python.org/).
+```bash
+git clone https://github.com/Samuel2165/Samuel2165.github.io.git
+cd Samuel2165.github.io
+python3 tools/build_site.py
+python3 -m http.server 8123 --bind 127.0.0.1
+```
 
-That philosophy of contributing to shared knowledge, simply because it makes the world a little better, is something I deeply admire. If you have an interesting idea and think I could help, count on me 💪🏽.
+Open <http://127.0.0.1:8123/> and check the three language versions.
 
-### 🛠️ Skills & Technologies
+1. Edit the content in `tools/build_site.py` (or the styles in `assets/css/style.css`).
+2. Run `python3 tools/build_site.py` to regenerate the three pages.
+3. Review `git diff`; update `assets/` and `sitemap.xml` if needed.
+4. Commit and push to `main`. GitHub Pages builds automatically.
 
-#### Programming & Query Languages
+To check the latest deployment:
 
-[<img src="https://img.shields.io/badge/R-276DC3?style=for-the-badge&logo=r&logoColor=white" alt="R"/>](https://www.r-project.org/)
-[<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>](https://www.python.org/)
-[<img src="https://img.shields.io/badge/SQL-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQL"/>](https://en.wikipedia.org/wiki/SQL)
-[<img src="https://img.shields.io/badge/SPARQL-00A3E0?style=for-the-badge&logo=apachespark&logoColor=white" alt="SPARQL"/>](https://www.w3.org/TR/sparql11-query/)
-[<img src="https://img.shields.io/badge/AMPL-EF3921?style=for-the-badge&logo=sagemath" alt="AMPL"/>](https://ampl.com/)
+```bash
+gh api repos/Samuel2165/Samuel2165.github.io/pages/builds/latest --jq '.status'
+```
 
+## License
 
-
-#### Data, AI & Semantic Technologies
-
-[<img src="https://img.shields.io/badge/Machine_Learning-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="Machine Learning"/>](https://pytorch.org/)
-[<img src="https://img.shields.io/badge/Ontologies-7B1FA2?style=for-the-badge&logo=graphql" alt="Ontologies"/>](https://www.w3.org/standards/semanticweb/ontology)
-[<img src="https://img.shields.io/badge/Data_Protection-2E7D32?style=for-the-badge&logo=torproject" alt="Data Protection"/>](https://en.wikipedia.org/wiki/Information_privacy)
-[<img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI"/>](https://powerbi.microsoft.com/)
-[<img src="https://img.shields.io/badge/Power_Query-107C41?style=for-the-badge" alt="Power Query"/>](https://powerquery.microsoft.com/)
-
-#### Tools & Workflow
-
-[<img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git"/>](https://git-scm.com/)
-[<img src="https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white" alt="Markdown"/>](https://daringfireball.net/projects/markdown/)
-[<img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel"/>](https://www.microsoft.com/en-us/microsoft-365/excel)
-[<img src="https://img.shields.io/badge/SharePoint-0078D4?style=for-the-badge&logo=microsoftsharepoint&logoColor=white" alt="SharePoint"/>](https://www.microsoft.com/en-us/microsoft-365/sharepoint/collaboration)
-[<img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux"/>](https://www.gnu.org/software/software.html)
-
-### 💬 Ask me about
-
-- Optimization models and how to structure them cleanly.
-- Data visualization and turning complex data into clear insights.
-- R, Python, Power BI, and practical analytics workflows.
-- Studying and working between Colombia and France.
-
-### ⚡ Fun fact
-
-I enjoy classical piano 🎹, maps, charts, and finding elegant ways to explain complicated things visually.
-
-### License
-
-© 2026 Samuel Gómez Hincapié. All original works in this repository — including the personal website (text, design, stylesheets and code), the red butterfly favicon and personal mark (`assets/img/favicon.svg`), and all other original graphics and content — are licensed under the [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) license (CC BY-NC-ND 4.0; SPDX: `CC-BY-NC-ND-4.0`). The complete legal text is in [`LICENSE`](LICENSE).
+© 2026 Samuel Gómez Hincapié. All original works in this repository — the website text, design, stylesheets, code, the red butterfly favicon and personal mark (`assets/img/favicon.svg`), and all other original graphics — are licensed under the **Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International** license (`CC-BY-NC-ND-4.0`). The complete legal text is in [`LICENSE`](LICENSE).
 
 The butterfly is the personal mark of Samuel Gómez Hincapié. This license grants copyright permissions only; it does not grant trademark rights or permission to imply endorsement.
 
-Third-party assets keep their own licenses:
-
-- The Noto fonts in `assets/fonts` are under the [SIL Open Font License 1.1](https://openfontlicense.org).
-- The photograph is used under the [Unsplash License](https://unsplash.com/license).
-- The icons in `assets/img/icons` come from [Simple Icons](https://simpleicons.org) under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
+Third-party assets keep their own licenses: Noto fonts under the SIL Open Font License 1.1 (see `assets/fonts/`), the cover photograph by A Chosen Soul on Unsplash under the Unsplash License, and the icons from Simple Icons under CC0 1.0 Universal.
