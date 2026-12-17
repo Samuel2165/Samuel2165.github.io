@@ -69,3 +69,9 @@ That philosophy of contributing to shared knowledge, simply because it makes the
 ### ⚡ Fun fact
 
 I enjoy classical piano 🎹, maps, charts, and finding elegant ways to explain complicated things visually.
+
+### License
+
+© 2026 Samuel Gómez Hincapié. All original content in this repository — the personal website, including its text, design, stylesheets, and code — is licensed under [Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nc-nd/4.0/) (CC BY-NC-ND 4.0). See [`LICENSE`](LICENSE).
+
+Third-party assets keep their own licenses: the Noto fonts in `assets/fonts` are under the [SIL Open Font License 1.1](https://openfontlicense.org), and the photograph is used under the [Unsplash License](https://unsplash.com/license).
