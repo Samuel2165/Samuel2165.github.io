@@ -234,10 +234,13 @@ def page(code):
   <meta name="twitter:image" content="{BASE}/assets/img/blocks-hero.webp">
 
   <meta name="theme-color" content="#06080D">
+  <meta name="apple-mobile-web-app-title" content="Samuel Gómez">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="{p}assets/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png">
+  <link rel="icon" href="{p}assets/img/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="icon" href="{p}assets/img/favicon-small.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preload" href="{p}assets/fonts/notosans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/notoserif-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
