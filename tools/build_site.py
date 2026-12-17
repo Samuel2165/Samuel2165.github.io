@@ -3,17 +3,18 @@ import os, re
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://samuel2165.github.io"
+CANONICAL_NAME = "Samuel Gómez Hincapié"
 
 LANGS = {
 "en": dict(
   path="", p="", lang="en", og="en_US",
   title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  desc="Industrial engineer and data scientist from Colombia, based in Sophia Antipolis, France. Mathematical optimization, data analysis and visualization — and the canonical links to ORCID, LinkedIn, Bluesky and GitHub.",
+  desc="Industrial engineer and data analyst in Sophia Antipolis, France. Statistics, optimization, machine learning and data visualization. From Colombia.",
   og_title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  og_desc="Mathematical optimization, data analysis and visualization. From Colombia, based in Sophia Antipolis, France.",
+  og_desc="Industrial engineer and data analyst in Sophia Antipolis, France. Statistics, optimization, machine learning and visualization.",
   og_alt="Glass blocks refracting blue and amber light on black",
   job="Industrial Engineer and Data Scientist",
-  knows=["Mathematical optimization", "Data analysis", "Data visualization"],
+  knows=["Mathematical optimization", "Data analysis", "Data analytics", "Machine learning", "Statistics", "Data visualization"],
   skip="Skip to content",
   sig_label="Samuel Gómez Hincapié — back to top",
   nav_label="Sections",
@@ -24,11 +25,9 @@ LANGS = {
   foot=["Born in Colombia, currently in France", "EURECOM"],
   sec_profile="About",
   h2_profile="Turning messy information into decisions that help people.",
-  facts=[("Based", "France"),
-         ("Focus", "Optimization · Analysis · Visualization"),
-         ("Languages", "Spanish (native) · English (C2) · French (B2+)")],
-  p_lead="I'm an industrial engineer and data scientist from Colombia, living in France. I turn complex, often qualitative information into models, insights and decisions that help people.",
-  p_1="I work at the intersection of <strong>mathematical optimization</strong>, <strong>data analysis</strong> and <strong>visualization</strong>: models structured cleanly, data made legible, and visuals that carry a story rather than just a chart. Right now that means a master's in Data Science at <a href=\"https://www.eurecom.fr/\">EURECOM</a> and a stochastic optimization model for distributing perishable food in Colombia, with academic projects alongside the <a href=\"https://utp.edu.co\">Universidad Tecnológica de Pereira</a>.",
+  facts=[("Based", "Sophia Antipolis, France"), ("Focus", "Optimization · Analysis · Visualization"), ("Languages", "Spanish (native) · English (C2) · French (B2+)")],
+  p_lead="I'm an industrial engineer and data analyst from Colombia, based in Sophia Antipolis, France. I turn complex, often qualitative information into models, insights and decisions that help people.",
+  p_1="I work at the intersection of <strong>mathematical optimization</strong>, <strong>data analysis</strong> and <strong>visualization</strong>: models structured cleanly, data made legible, and visuals that carry a story rather than just a chart. Right now that means a master's in Data Science at <a href=\"https://www.eurecom.fr/\">EURECOM</a> and a stochastic optimization model for distributing perishable food in Colombia. I hold a B.Sc. in Industrial Engineering from the <a href=\"https://utp.edu.co/\">Universidad Tecnológica de Pereira</a> (UTP) and collaborate with the university on academic projects in analytics and visualization.",
   p_2="I like tools built in the open — GNU/Linux, Git, Markdown, Python — and AI applied to narrow, practical problems, preferably local-first and privacy-friendly. If you have an interesting idea and think I could help, <a href=\"mailto:samuel.gomez-hincapie@eurecom.fr\">write to me</a>.",
   sec_now="Projects",
   h2_now="What I'm working on",
@@ -51,13 +50,13 @@ LANGS = {
 ),
 "es": dict(
   path="es/", p="../", lang="es", og="es_ES",
-  title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  desc="Ingeniero industrial y científico de datos colombiano, residente en Sophia Antipolis (Francia). Optimización matemática, análisis y visualización de datos — y los enlaces canónicos a ORCID, LinkedIn, Bluesky y GitHub.",
-  og_title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  og_desc="Optimización matemática, análisis y visualización de datos. De Colombia, residente en Sophia Antipolis (Francia).",
+  title="Samuel Gómez Hincapié — Ingeniero Industrial y Científico de Datos",
+  desc="Ingeniero industrial y analista de datos en Sophia Antipolis (Francia). Estadística, optimización, aprendizaje automático y visualización. De Colombia.",
+  og_title="Samuel Gómez Hincapié — Ingeniero Industrial y Científico de Datos",
+  og_desc="Ingeniero industrial y analista de datos en Sophia Antipolis (Francia). Estadística, optimización, aprendizaje automático y visualización.",
   og_alt="Bloques de vidrio refractando luz azul y ámbar sobre fondo negro",
   job="Ingeniero Industrial y Científico de Datos",
-  knows=["Optimización matemática", "Análisis de datos", "Visualización de datos"],
+  knows=["Optimización matemática", "Análisis de datos", "Analítica de datos", "Aprendizaje automático", "Estadística", "Visualización de datos"],
   skip="Saltar al contenido",
   sig_label="Samuel Gómez Hincapié — volver arriba",
   nav_label="Secciones",
@@ -68,11 +67,9 @@ LANGS = {
   foot=["Nacido en Colombia, residiendo en Francia", "EURECOM"],
   sec_profile="Sobre mí",
   h2_profile="Convertir información desordenada en decisiones que ayudan a las personas.",
-  facts=[("Residencia", "Francia"),
-         ("Enfoque", "Optimización · Análisis · Visualización"),
-         ("Idiomas", "Español (nativo) · Inglés (C2) · Francés (B2+)")],
-  p_lead="Soy ingeniero industrial y científico de datos colombiano, y vivo en Francia. Convierto información compleja, a menudo cualitativa, en modelos, hallazgos y decisiones que ayudan a las personas.",
-  p_1="Trabajo en la intersección de la <strong>optimización matemática</strong>, el <strong>análisis de datos</strong> y la <strong>visualización</strong>: modelos bien estructurados, datos legibles y gráficos que cuentan una historia y no son solo un diagrama. Ahora mismo eso significa un máster en Ciencia de Datos en <a href=\"https://www.eurecom.fr/\">EURECOM</a> y un modelo de optimización estocástica para distribuir alimentos perecederos en Colombia, junto con proyectos académicos con la <a href=\"https://utp.edu.co\">Universidad Tecnológica de Pereira</a>.",
+  facts=[("Residencia", "Sophia Antipolis (Francia)"), ("Enfoque", "Optimización · Análisis · Visualización"), ("Idiomas", "Español (nativo) · Inglés (C2) · Francés (B2+)")],
+  p_lead="Soy ingeniero industrial y analista de datos colombiano, y vivo en Sophia Antipolis (Francia). Convierto información compleja, a menudo cualitativa, en modelos, hallazgos y decisiones que ayudan a las personas.",
+  p_1="Trabajo en la intersección de la <strong>optimización matemática</strong>, el <strong>análisis de datos</strong> y la <strong>visualización</strong>: modelos bien estructurados, datos legibles y gráficos que cuentan una historia y no son solo un diagrama. Ahora mismo eso significa un máster en Ciencia de Datos en <a href=\"https://www.eurecom.fr/\">EURECOM</a> y un modelo de optimización estocástica para distribuir alimentos perecederos en Colombia. Soy Ingeniero Industrial de la <a href=\"https://utp.edu.co/\">Universidad Tecnológica de Pereira</a> (UTP) y colaboro con la universidad en proyectos académicos de analítica y visualización.",
   p_2="Me gustan las herramientas construidas en abierto — GNU/Linux, Git, Markdown, Python — y la IA aplicada a problemas concretos y acotados, preferiblemente en local y respetuosa con la privacidad. Si tienes una idea interesante y crees que puedo ayudar, <a href=\"mailto:samuel.gomez-hincapie@eurecom.fr\">escríbeme</a>.",
   sec_now="Proyectos",
   h2_now="En qué estoy trabajando",
@@ -95,13 +92,13 @@ LANGS = {
 ),
 "fr": dict(
   path="fr/", p="../", lang="fr", og="fr_FR",
-  title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  desc="Ingénieur industriel et data scientist colombien, installé à Sophia Antipolis (France). Optimisation mathématique, analyse et visualisation de données — et les liens canoniques vers ORCID, LinkedIn, Bluesky et GitHub.",
-  og_title="Samuel Gómez Hincapié — Industrial Engineer & Data Scientist",
-  og_desc="Optimisation mathématique, analyse et visualisation des données. De Colombie, installé à Sophia Antipolis (France).",
+  title="Samuel Gómez Hincapié — Ingénieur industriel et data scientist",
+  desc="Ingénieur industriel et analyste de données à Sophia Antipolis (France). Statistique, optimisation, apprentissage automatique et visualisation. De Colombie.",
+  og_title="Samuel Gómez Hincapié — Ingénieur industriel et data scientist",
+  og_desc="Ingénieur industriel et analyste de données à Sophia Antipolis (France). Statistique, optimisation, apprentissage automatique et visualisation.",
   og_alt="Blocs de verre réfractant une lumière bleue et ambrée sur fond noir",
   job="Ingénieur industriel et data scientist",
-  knows=["Optimisation mathématique", "Analyse de données", "Visualisation de données"],
+  knows=["Optimisation mathématique", "Analyse de données", "Analytique de données", "Apprentissage automatique", "Statistique", "Visualisation de données"],
   skip="Aller au contenu",
   sig_label="Samuel Gómez Hincapié — retour en haut",
   nav_label="Sections",
@@ -112,11 +109,9 @@ LANGS = {
   foot=["Né en Colombie, vivant actuellement en France", "EURECOM"],
   sec_profile="À propos",
   h2_profile="Transformer une information désordonnée en décisions qui aident les personnes.",
-  facts=[("Résidence", "France"),
-         ("Axes", "Optimisation · Analyse · Visualisation"),
-         ("Langues", "Espagnol (langue maternelle) · Anglais (C2) · Français (B2+)")],
-  p_lead="Je suis ingénieur industriel et data scientist colombien, installé en France. Je transforme une information complexe, souvent qualitative, en modèles, en éclairages et en décisions utiles aux personnes.",
-  p_1="Je travaille à l'intersection de l'<strong>optimisation mathématique</strong>, de l'<strong>analyse de données</strong> et de la <strong>visualisation</strong> : des modèles proprement structurés, des données rendues lisibles et des graphiques qui racontent une histoire plutôt que de simples courbes. En ce moment, cela passe par un master en science des données à l'<a href=\"https://www.eurecom.fr/\">EURECOM</a> et par un modèle d'optimisation stochastique pour la distribution de denrées périssables en Colombie, avec en parallèle des projets académiques avec l'<a href=\"https://utp.edu.co\">Universidad Tecnológica de Pereira</a>.",
+  facts=[("Résidence", "Sophia Antipolis (France)"), ("Axes", "Optimisation · Analyse · Visualisation"), ("Langues", "Espagnol (langue maternelle) · Anglais (C2) · Français (B2+)")],
+  p_lead="Je suis ingénieur industriel et analyste de données colombien, installé à Sophia Antipolis (France). Je transforme une information complexe, souvent qualitative, en modèles, en éclairages et en décisions utiles aux personnes.",
+  p_1="Je travaille à l'intersection de l'<strong>optimisation mathématique</strong>, de l'<strong>analyse de données</strong> et de la <strong>visualisation</strong> : des modèles proprement structurés, des données rendues lisibles et des graphiques qui racontent une histoire plutôt que de simples courbes. En ce moment, cela passe par un master en science des données à l'<a href=\"https://www.eurecom.fr/\">EURECOM</a> et par un modèle d'optimisation stochastique pour la distribution de denrées périssables en Colombie. Je suis ingénieur industriel diplômé de l'<a href=\"https://utp.edu.co/\">Universidad Tecnológica de Pereira</a> (UTP) et je collabore avec l'université sur des projets académiques d'analytique et de visualisation.",
   p_2="J'aime les outils construits en ouvert — GNU/Linux, Git, Markdown, Python — et l'IA appliquée à des problèmes précis et concrets, de préférence en local et respectueuse de la vie privée. Si vous avez une idée intéressante et pensez que je peux aider, <a href=\"mailto:samuel.gomez-hincapie@eurecom.fr\">écrivez-moi</a>.",
   sec_now="Projets",
   h2_now="Sur quoi je travaille",
@@ -193,12 +188,17 @@ def page(code):
             </li>'''
     ld = {
       "@context": "https://schema.org", "@type": "Person",
-      "name": d["full_name"],
-      "alternateName": [f'{NAMES[c][0]} {NAMES[c][1]}' for c in ("es", "en", "fr") if c != code],
+      "@id": BASE + "/#person",
+      "name": CANONICAL_NAME,
+      "alternateName": ["Samuel Gomez Hincapie", "Samuel GÓMEZ HINCAPIÉ", "Samuel Ingeniero UTP"],
       "url": BASE + "/",
+      "image": {"@type": "ImageObject", "url": BASE + "/assets/img/favicon-512.png", "width": 512, "height": 512},
+      "description": d["desc"],
       "email": "samuel.gomez-hincapie@eurecom.fr",
       "jobTitle": d["job"],
+      "nationality": {"@type": "Country", "name": "Colombia"},
       "address": {"@type": "PostalAddress", "addressLocality": "Sophia Antipolis", "addressCountry": "FR"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Tecnológica de Pereira", "alternateName": "UTP", "url": "https://utp.edu.co/"},
       "affiliation": {"@type": "CollegeOrUniversity", "name": "EURECOM", "url": "https://www.eurecom.fr/"},
       "knowsAbout": d["knows"],
       "sameAs": ["https://orcid.org/0009-0000-1999-7929","https://www.linkedin.com/in/samuel-gomez-hincapie","https://bsky.app/profile/samuel2165.bsky.social","https://github.com/Samuel2165"],
@@ -218,16 +218,26 @@ def page(code):
   <link rel="alternate" hreflang="x-default" href="{BASE}/">
 
   <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Samuel Gómez Hincapié">
   <meta property="og:title" content="{d["og_title"]}">
   <meta property="og:description" content="{d["og_desc"]}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{BASE}/assets/img/blocks-hero.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1800">
+  <meta property="og:image:height" content="1200">
   <meta property="og:image:alt" content="{d["og_alt"]}">
   <meta property="og:locale" content="{d["og"]}">{og_alts}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{d["og_title"]}">
+  <meta name="twitter:description" content="{d["og_desc"]}">
+  <meta name="twitter:image" content="{BASE}/assets/img/blocks-hero.webp">
 
   <meta name="theme-color" content="#06080D">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="{p}assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png">
 
   <link rel="preload" href="{p}assets/fonts/notosans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{p}assets/fonts/notoserif-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
