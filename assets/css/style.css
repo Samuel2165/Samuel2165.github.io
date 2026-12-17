@@ -382,6 +382,12 @@ h1 {
   white-space: nowrap;
 }
 
+/* Given name a step lighter than the 500 headings, so the gap to the
+   surnames (600) is perceptible without looking like another typeface. */
+.name__given {
+  font-weight: 400;
+}
+
 /* Family names: a soft extra weight so they read as surnames in EN and ES;
    in FR they are already set in small capitals by the content itself. */
 .name__family {
