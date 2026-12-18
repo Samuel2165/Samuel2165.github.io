@@ -235,9 +235,8 @@ def page(code):
 
   <meta name="theme-color" content="#06080D">
   <meta name="apple-mobile-web-app-title" content="Samuel Gómez">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="{p}assets/img/favicon-16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="{p}assets/img/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="{p}assets/img/favicon-48.png" type="image/png" sizes="48x48">
   <link rel="icon" href="{p}assets/img/favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="apple-touch-icon" href="{p}assets/img/apple-touch-icon.png" sizes="180x180">
   <link rel="manifest" href="/site.webmanifest">
