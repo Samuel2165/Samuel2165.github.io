@@ -7,7 +7,20 @@ Run after pushing to main and after the deploy is live:
 The key lives in a 32-hex-character file at the repository root; the same
 name/content pair is what the engines fetch to verify the submission.
 """
-import json, os, re, sys, urllib.request
+import json, os, re, ssl, sys, urllib.request
+
+def _ssl():
+    # python.org builds ship without a trust store; certifi is not installed here
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except ImportError:
+        pass
+    if os.path.exists("/etc/ssl/cert.pem"):
+        return ssl.create_default_context(cafile="/etc/ssl/cert.pem")
+    return ssl.create_default_context()
+
+SSL = _ssl()
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENDPOINT = "https://api.indexnow.org/indexnow"
@@ -34,7 +47,7 @@ if "--dry-run" in sys.argv:
 req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(),
                              headers={"Content-Type": "application/json; charset=utf-8"})
 try:
-    with urllib.request.urlopen(req, timeout=20) as r:
+    with urllib.request.urlopen(req, timeout=20, context=SSL) as r:
         print("IndexNow:", r.status, len(payload["urlList"]), "urls")
 except urllib.error.HTTPError as e:
     print("IndexNow failed:", e.code, e.read().decode()[:200])
