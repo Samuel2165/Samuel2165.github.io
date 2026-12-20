@@ -356,9 +356,34 @@ def page(code):
         html = re.sub(r" (?=[;:?!»])", "\u00a0", html)
     out = os.path.join(REPO, d["path"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    old = open(out, encoding="utf-8").read() if os.path.exists(out) else ""
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
-    return out, len(html)
+    return out, len(html), old != html
 
+def write_sitemap(changed):
+    """lastmod is the day a page's HTML actually changed, never today by default."""
+    import datetime
+    sm = os.path.join(REPO, "sitemap.xml")
+    prev = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",
+                           open(sm, encoding="utf-8").read())) if os.path.exists(sm) else {}
+    today = datetime.date.today().isoformat()
+    alts = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{c}" href="{BASE}/{LANGS[c]["path"]}"/>'
+                   for c in ("en", "es", "fr"))
+    urls = ""
+    for c in ("en", "es", "fr"):
+        u = f'{BASE}/{LANGS[c]["path"]}'
+        lm = today if changed[c] else prev.get(u, today)
+        urls += (f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{lm}</lastmod>{alts}\n"
+                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/"/>\n  </url>\n')
+    with open(sm, "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
+
+changed = {}
 for c in ("en","es","fr"):
-    print(page(c))
+    out, n, ch = page(c)
+    changed[c] = ch
+    print(out, n, "changed" if ch else "unchanged")
+write_sitemap(changed)

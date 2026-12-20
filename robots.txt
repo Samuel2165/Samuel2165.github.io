@@ -5,16 +5,15 @@
 User-agent: *
 Allow: /
 
-# --- AI / LLM training and answer-engine crawlers ---
+# --- AI answer engines (allowed: they cite the site to a person asking) ---
+# OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-Web and
+# DuckAssistBot are intentionally NOT blocked. Only training/evaluation
+# crawlers are.
+
+# --- AI / LLM training and data-scraping crawlers ---
 User-agent: GPTBot
 Disallow: /
-User-agent: OAI-SearchBot
-Disallow: /
-User-agent: ChatGPT-User
-Disallow: /
 User-agent: ClaudeBot
-Disallow: /
-User-agent: Claude-Web
 Disallow: /
 User-agent: anthropic-ai
 Disallow: /
@@ -23,10 +22,6 @@ Disallow: /
 User-agent: Applebot-Extended
 Disallow: /
 User-agent: CCBot
-Disallow: /
-User-agent: PerplexityBot
-Disallow: /
-User-agent: Perplexity-User
 Disallow: /
 User-agent: Bytespider
 Disallow: /
@@ -49,8 +44,6 @@ Disallow: /
 User-agent: YouBot
 Disallow: /
 User-agent: MistralAI-User
-Disallow: /
-User-agent: DuckAssistBot
 Disallow: /
 User-agent: PanguBot
 Disallow: /
